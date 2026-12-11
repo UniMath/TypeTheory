@@ -4,9 +4,9 @@
   Part of the [TypeTheory] library (Ahrens, Lumsdaine, Voevodsky, 2015–present).
 *)
 
-(** 
+(**
 
-Auxiliary background lemmas for the Ahrens/Lumsdaine/Voevodsky “Systems” project.  
+Auxiliary background lemmas for the Ahrens/Lumsdaine/Voevodsky “Systems” project.
 Possibly some should be upstreamed to “UniMath” eventually.
 
 *)
@@ -33,7 +33,7 @@ Notation "x = y :> A" := (@eqset A x y) : logic.
 (* Tweak UniMath’s [∀] to add a “logic” scope annotation on inner argument *)
 Notation "∀  x .. y , P"
   := (forall_hProp (λ x, .. (forall_hProp (λ y, P%logic))..))
-       (at level 200, x binder, y binder, right associativity) : type_scope.
+       (at level 10, x binder, y binder, P at level 200) : type_scope.
 
 (** * Some tactics *)
 
@@ -126,10 +126,10 @@ Proof.
 Defined.
 
 Definition transportf_forall_var2 :
-  ∏ (A : UU) (B C : A -> UU) 
+  ∏ (A : UU) (B C : A -> UU)
     (a1 a2 : A) (e : a1 = a2)
     (f : B a1 -> C a1),
-  transportf (λ x : A, ∏ y : B x, C x) e f =  
+  transportf (λ x : A, ∏ y : B x, C x) e f =
   (λ y : B a2 , transportf _ e (f (transportb B e y))).
 Proof.
   intros A B D a1 a2 e f.
@@ -166,8 +166,8 @@ Proof.
   apply (maponpaths (fun p => transportf _ p x)).
   apply pathsinv0.
   eapply pathscomp0.
-  - apply @pathsinv0, path_assoc. 
-  - eapply pathscomp0. 
+  - apply @pathsinv0, path_assoc.
+  - eapply pathscomp0.
     apply maponpaths.
     apply pathsinv0l.
     apply pathscomp0rid.
@@ -254,7 +254,7 @@ Proof.
   - intros g; apply idpath.
 Defined.
 
-Definition isweqbandfmap_var {X Y : UU} (w : X -> Y) 
+Definition isweqbandfmap_var {X Y : UU} (w : X -> Y)
            (P : X → UU) (Q : Y → UU)
            (fw : ∏ x : X, P x -> Q (w x))
 : isweq w -> (∏ x, isweq (fw x)) -> isweq (bandfmap w P Q (λ x : X, fw x)).
@@ -268,7 +268,7 @@ TODO: if this is upstreamed, see if proofs using [weqtotal2asstol] can be simpli
 Lemma weqtotal2asstol' {X : UU} (P : X → UU) (Q : forall x, P x → UU)
   : (∑ (x : X) (p : P x), Q x p) ≃ (∑ (y : ∑ x, P x), Q (pr1 y) (pr2 y)).
 Proof.
-  exact (weqtotal2asstol P (fun y => Q (pr1 y) (pr2 y))). 
+  exact (weqtotal2asstol P (fun y => Q (pr1 y) (pr2 y))).
 Defined.
 
 (* [weqtotal2asstor'] infers its arguments much more often than UniMath’s [weqtotal2asstor], so is much simpler to use in proofs.
@@ -276,7 +276,7 @@ TODO: if this is upstreamed, see if proofs using [weqtotal2asstol] can be simpli
 Lemma weqtotal2asstor' {X : UU} (P : X → UU) (Q : forall x, P x → UU)
   : (∑ (y : ∑ x, P x), Q (pr1 y) (pr2 y)) ≃ (∑ (x : X) (p : P x), Q x p).
 Proof.
-  exact (weqtotal2asstor P (fun y => Q (pr1 y) (pr2 y))). 
+  exact (weqtotal2asstor P (fun y => Q (pr1 y) (pr2 y))).
 Defined.
 
 Lemma weqforalltototal3 {X : UU}
@@ -537,7 +537,7 @@ Proof.
 Defined.
 
 Lemma issurjective_bandfmap {X Y : UU} (f : X → Y) (P : X → UU) (Q : Y → UU)
-      (fx : ∏ x : X, P x → Q (f x)) 
+      (fx : ∏ x : X, P x → Q (f x))
       (Hf : issurjective f)
       (Hfx : ∏ x, issurjective (fx x))
   : issurjective (bandfmap f _ _ fx).
@@ -590,11 +590,11 @@ Defined.
 (* A slightly surprising but very useful lemma for characterising identity types.
 
 Concisely: to show that a family of functions [w : forall a b, a = b -> P a b] are equivalences, it’s enough to show they have a retraction; the retraction is then automatically a quasi-inverse, because of the fact that the coconut is contractible.
- 
+
 Often one can save a bit of work with this (since the other direction of inverseness may not be so obvious in individual cases).
 
 TODO: move; consider naming; see if this can be used to simplify other proofs of [is_univalent] and similar? *)
-Lemma eq_equiv_from_retraction {A} {P : A -> A -> UU} 
+Lemma eq_equiv_from_retraction {A} {P : A -> A -> UU}
     (w : forall a b, a = b -> P a b)
     (v : forall a b, P a b -> a = b)
   : (forall a b (p : P a b), w _ _ (v _ _ p) = p)
@@ -614,7 +614,7 @@ Proof.
   - apply hinhpr.
   - intro a. unsquash a; assumption.
   - apply isa.
-  - apply propproperty. 
+  - apply propproperty.
 Defined.
 
 (* generalises [weqtotal2overunit] from [Foundations.PartA]; perhaps rename to e.g. [weq_total2_over_iscontr] for consistency with that? *)
