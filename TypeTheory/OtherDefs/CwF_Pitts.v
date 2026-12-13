@@ -49,7 +49,7 @@ Record cwf_record : Type := {
   reindx_type_comp : ∏  {Γ Γ' Γ''} (γ : Γ' --> Γ) (γ' : Γ'' --> Γ') (A : C⟨Γ⟩),
           A {{γ';;γ}}
           =
-          A{{γ}}{{γ'}} ;
+          (A{{γ}}){{γ'}} ;
   reindx_term_id : ∏ Γ (A : C⟨Γ⟩) (a : C⟨Γ⊢A⟩),
           a⟦identity Γ⟧
           =
@@ -57,7 +57,7 @@ Record cwf_record : Type := {
   reindx_term_comp : ∏ {Γ Γ' Γ''} (γ : Γ' --> Γ) (γ' : Γ'' --> Γ') {A : C⟨Γ⟩} (a : C⟨Γ⊢A⟩),
           a⟦γ';;γ⟧
           =
-          transportf (λ B, C⟨Γ'' ⊢ B⟩) (!(reindx_type_comp  _ _ _ )) (a⟦γ⟧⟦γ'⟧) ;
+          transportf (λ B, C⟨Γ'' ⊢ B⟩) (!(reindx_type_comp  _ _ _ )) ((a⟦γ⟧)⟦γ'⟧) ;
   comp_obj : ∏ Γ (A : C⟨Γ⟩), C where "Γ ∙ A" := (comp_obj Γ A) ;
   proj_mor : ∏ Γ (A : C⟨Γ⟩), Γ ∙ A --> Γ where "'π' A" := (proj_mor _ A) ;
   gen_element : ∏ Γ (A : C⟨Γ⟩), C⟨Γ∙A ⊢ A{{π _ }}⟩ where "'ν' A" := (gen_element _ A) ;
@@ -131,7 +131,7 @@ Notation "a ⟦ γ ⟧" := (rterm a γ) (at level 40).
 (** Reindexing for types *)
 Definition reindx_laws_type {CC : category}(C : tt_reindx_struct CC) : UU :=
     (∏ Γ (A : C⟨Γ⟩), A {{identity Γ}} = A) ×
-    (∏ Γ Γ' Γ'' (γ : Γ' --> Γ) (γ' : Γ'' --> Γ') (A : C⟨Γ⟩), A {{γ';;γ}} = A{{γ}}{{γ'}}).
+    (∏ Γ Γ' Γ'' (γ : Γ' --> Γ) (γ' : Γ'' --> Γ') (A : C⟨Γ⟩), A {{γ';;γ}} = (A{{γ}}){{γ'}}).
 
 (** Reindexing for terms needs transport along reindexing for types *)
 Definition reindx_laws_terms {CC : category} {C : tt_reindx_struct CC}
@@ -155,7 +155,7 @@ Definition reindx_type_id {CC : category} {C : tt_reindx_struct CC}
 Definition reindx_type_comp {CC : category} {C : tt_reindx_struct CC}
     (T : reindx_laws C)
    {Γ Γ' Γ''} (γ : Γ' --> Γ) (γ' : Γ'' --> Γ') (A : C⟨Γ⟩)
-  : A {{γ';;γ}} = A{{γ}}{{γ'}}
+  : A {{γ';;γ}} = (A{{γ}}){{γ'}}
 :=
    pr2 (pr1 T) _ _ _ _ _ _ .
 
@@ -652,7 +652,7 @@ Proof.
   simpl. apply maponpaths.
   eapply pathscomp0.
     apply maponpaths, maponpaths.
-    apply (@maponpaths (C ⟨ Γ' ∙ (A{{f}}) ⊢ A{{f}}{{π (A{{f}})}} ⟩) _ (fun t => t ⟦hk⟧)).
+    apply (@maponpaths (C ⟨ Γ' ∙ (A{{f}}) ⊢ (A{{f}}){{π (A{{f}})}} ⟩) _ (fun t => t ⟦hk⟧)).
     apply rterm_univ.
   eapply pathscomp0.
     apply maponpaths, maponpaths.

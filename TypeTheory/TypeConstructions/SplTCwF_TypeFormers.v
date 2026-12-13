@@ -71,13 +71,13 @@ Coercion pr1_tm {Γ} {A : Ty Γ : hSet} (a : tm A) : Tm Γ : hSet := pr1 a.
 Coercion pr2_tm {Γ} {A : Ty Γ : hSet} (a : tm A) : p _ a = A := pr2 a.
 (* TODO: refactor [tm] using pre-existing [section] infrastructure? *)
 Lemma ppComp1 {Γ Δ : C} {A : Ty Γ : hSet} (f : C^op ⟦Γ,Δ⟧) (a : tm A) :
-  p _ (# Tm f a ) = # Ty f A. 
+  p _ (# Tm f a ) = # Ty f A.
 Proof.
   etrans. { apply nat_trans_ax_pshf. }
   apply maponpaths, a.
 Qed.
 
-Definition reind_tm {Γ : C} {A : Ty Γ : hSet} {Γ'} (f : C⟦Γ',Γ⟧) (a : tm A) 
+Definition reind_tm {Γ : C} {A : Ty Γ : hSet} {Γ'} (f : C⟦Γ',Γ⟧) (a : tm A)
 : tm (A ⌊f⌋) := #Tm f a,, ppComp1 f a .
 Notation "a ⌈ f ⌉" := (reind_tm f a) (at level 30, only parsing).
 Definition var' {Γ} (A : Ty Γ : hSet) : Tm (Γ¤A) : hSet := te C A.
@@ -103,7 +103,7 @@ Notation "Γ ¤ A" := (ext Γ A) (at level 30, only parsing).
 Notation "a ⌈ f ⌉" := (reind_tm f a) (at level 30, only parsing).
 
 Section Yoneda.
- 
+
 (** * Few usefull lemma on yoneda **)
 
 Lemma yonedainv {A B : C} (f : C⟦A,B⟧) : Yo^-1 (#Yo f) = f.
@@ -117,7 +117,7 @@ Proof.
   ,(pathscomp0 (!(yonedainv g))), (!(maponpaths Yo^-1 e)).
 Qed.
 
-Lemma yonedacarac {Γ Δ : C} (f  : _ ⟦Yo Γ,Yo Δ⟧) 
+Lemma yonedacarac {Γ Δ : C} (f  : _ ⟦Yo Γ,Yo Δ⟧)
 : # Yo ((f :nat_trans _ _) Γ (identity Γ)) = f.
 Proof.
   etrans. 2: { apply yoneda_map_1_2. }
@@ -135,7 +135,7 @@ Proof.
 rewrite (!(yonedacarac _)). rewrite yonedainv ,yonedacarac. reflexivity.
 Qed.
 
-Lemma yyidentity {Γ : C} {A : Ty Γ : hSet} (B : Ty (Γ¤A) : hSet) 
+Lemma yyidentity {Γ : C} {A : Ty Γ : hSet} (B : Ty (Γ¤A) : hSet)
 : B = (@yy (pr1 C) Ty (Γ¤A) B : nat_trans _ _) (Γ¤A) (identity (Γ¤A)).
 Proof.
   apply pathsinv0, functor_id_pshf.
@@ -151,7 +151,7 @@ End Yoneda.
 
 Section Ty_Tm_lemmas.
 
-Lemma Ty_composition {Γ Γ' Γ'' : C} (f : C⟦Γ,Γ'⟧) (g : C⟦Γ',Γ''⟧) (A : Ty Γ'' : hSet) 
+Lemma Ty_composition {Γ Γ' Γ'' : C} (f : C⟦Γ,Γ'⟧) (g : C⟦Γ',Γ''⟧) (A : Ty Γ'' : hSet)
 : A ⌊f;;g⌋ =  (A ⌊ g ⌋) ⌊f⌋.
 Proof.
   apply functor_comp_pshf.
@@ -198,7 +198,7 @@ Proof.
   assert (Yoeq : #Yo(Yo^-1 (γ a) ;; pi A) = #Yo(identity Γ)).
   - etrans. { apply functor_comp. }
     apply pathsinv0. etrans. { apply functor_id. }
-    etrans. { apply pathsinv0, (pull_γ a). } 
+    etrans. { apply pathsinv0, (pull_γ a). }
     apply maponpaths_2, pathsinv0, invyoneda.
   - apply (maponpaths (Yo^-1) ) in Yoeq.
     rewrite yonedainv, yonedainv in Yoeq.
@@ -270,7 +270,7 @@ Definition tm_sec_property {Γ : C} {A : Ty Γ : hSet} (a : tm_sec A)
 : a ;; pi A = identity _
 := pr2 a.
 
-Section tm_equiv. 
+Section tm_equiv.
 (**equivalence between the possible definitions of term*)
 Definition tm_map_1  {Γ: C} (A : Ty Γ : hSet) : tm A -> tm_sec A.
 Proof.
@@ -287,7 +287,7 @@ Proof.
         unfold a';
         rewrite homotweqinvweq;
         rewrite <- assoc;
-        assert ( imp : #Yo (pi A);; yy A = yy(var A);;p) 
+        assert ( imp : #Yo (pi A);; yy A = yy(var A);;p)
         by exact (Yo_var_commut _);
      apply (cancel_precomposition _ _ _ _ _ _ (#Yo a)) in imp;
      rewrite assoc in imp;
@@ -351,7 +351,7 @@ apply subtypePath.
   + exact eqa.
 Qed.
 
-Definition tm_equiv {Γ: C} {A : Ty Γ : hSet} : tm A ≃ tm_sec A := 
+Definition tm_equiv {Γ: C} {A : Ty Γ : hSet} : tm A ≃ tm_sec A :=
   (tm_map_1 _,,
   gradth (tm_map_1 _) (tm_map_2 _) (tm_map_12 _) (tm_map_21 _)).
 
@@ -365,19 +365,19 @@ Section splTCwF_lemmas.
 
 Section comp_ext.
 
-Definition comp_ext_compare 
+Definition comp_ext_compare
 {Γ : C} {A A' : Ty Γ : hSet} (e : A = A')
 : z_iso (Γ ¤ A) (Γ ¤ A')
 := idtoiso (maponpaths (ext Γ) e).
 
-Lemma comp_ext_compare_id 
+Lemma comp_ext_compare_id
 {Γ : C} (A : Ty Γ : hSet)
 : (comp_ext_compare (idpath A) : _ --> _) = identity (Γ¤A).
 Proof.
   apply idpath.
 Qed.
 
-Lemma comp_ext_compare_id_general 
+Lemma comp_ext_compare_id_general
 {Γ : C} {A : Ty Γ : hSet} (e : A = A)
 : (comp_ext_compare e : _ --> _) = identity (Γ ¤ A).
 Proof.
@@ -386,7 +386,7 @@ Proof.
   - apply idpath.
 Qed.
 
-Lemma comp_ext_compare_comp 
+Lemma comp_ext_compare_comp
 {Γ : C} {A A' A'' : Ty Γ : hSet} (e : A = A') (e' : A' = A'')
 : (comp_ext_compare (e @ e') : _ --> _)
 = comp_ext_compare e ;; comp_ext_compare e'.
@@ -396,7 +396,7 @@ Proof.
   apply maponpathscomp0.
 Qed.
 
-Lemma comp_ext_compare_irrelevant 
+Lemma comp_ext_compare_irrelevant
 {Γ : C} {A A' : Ty Γ : hSet} (e e' : A = A')
 : (comp_ext_compare e : _ --> _) = comp_ext_compare e'.
 Proof.
@@ -416,7 +416,7 @@ Proof.
   rewrite id_right; apply id_left.
 Qed.
 
-Definition q_mapeq 
+Definition q_mapeq
 {Γ Δ} {f f' : C^op ⟦Γ,Δ⟧} (e : f = f') (A : Ty Γ : hSet)
 : comp_ext_compare (maponpaths _ e)
   ;; q A f'
@@ -431,7 +431,7 @@ Definition q_q
             =  idtoiso (maponpaths (fun b => Γ''¤b) (Ty_composition _ _ _))
                ;; q (A ⌊f⌋) g
                ;; q A f.
-Proof. 
+Proof.
   intros.
   etrans. { use qq_comp. }
   apply maponpaths_2, maponpaths_2.
@@ -439,13 +439,13 @@ Proof.
   apply setproperty.
 Qed.
 
-Definition q_q' 
+Definition q_q'
 : ∏ Γ (A : Ty Γ : hSet) Γ' (f : C^op ⟦Γ,Γ'⟧) Γ'' (g : C^op ⟦Γ',Γ''⟧),
   q (A ⌊f⌋) g ;; q A f
   = idtoiso (maponpaths (fun b => Γ''¤b) (! Ty_composition _ _ _))
     ;; q A (f;;g).
 Proof.
-intros. apply z_iso_inv_to_left, pathsinv0. 
+intros. apply z_iso_inv_to_left, pathsinv0.
 etrans. { apply q_q. }
 repeat rewrite <- assoc; apply maponpaths_2.
 etrans. 2: { apply comp_ext_compare_inv. }
@@ -496,15 +496,15 @@ Qed.
 
 Lemma reind_compose_tm
 {Γ Γ' Γ'' : C} (f : C⟦Γ',Γ⟧) (g : C⟦Γ'',Γ'⟧) {A : Ty Γ : hSet} (a : tm A)
-: a ⌈g ;; f⌉ 
-= tm_transportb (Ty_composition _ _ _) (a ⌈f⌉ ⌈g⌉).
+: a ⌈g ;; f⌉
+= tm_transportb (Ty_composition _ _ _) ((a ⌈f⌉) ⌈g⌉).
 Proof.
-  apply subtypePath. 
+  apply subtypePath.
   -  intro x; apply (setproperty (Ty Γ'' : hSet)).
   -  rewrite tm_transportbf; apply Tm_composition.
 Qed.
 
-Lemma maponpaths_2_reind_tm 
+Lemma maponpaths_2_reind_tm
 {Γ Γ' : C} {f f' : C⟦Γ',Γ⟧} (e : f = f') {A : Ty Γ : hSet} (a : tm A)
 : a ⌈f⌉ = tm_transportb (maponpaths (fun g => #Ty g A) e) (a ⌈f'⌉).
 Proof.
@@ -514,7 +514,7 @@ Proof.
 Qed.
 
 Lemma tm_transportf_compose {Γ : C} {A A' A'' : Ty Γ : hSet} (e : A = A')
-(e' : A' = A'') (a : tm A) 
+(e' : A' = A'') (a : tm A)
 : tm_transportf (e @ e') a = tm_transportf e' (tm_transportf e a).
 Proof.
   induction e; induction e'.
@@ -530,7 +530,7 @@ Proof.
 Qed.
 
 Lemma tm_transport_compose {Γ Γ' Γ'' : C} (f : C⟦Γ',Γ⟧) (g : C⟦Γ'',Γ'⟧) (A : Ty Γ : hSet) (a : tm A)
-: tm_transportf ((Ty_composition g f A)) (a ⌈g;;f⌉) = a ⌈f⌉ ⌈g⌉.
+: tm_transportf ((Ty_composition g f A)) (a ⌈g;;f⌉) = (a ⌈f⌉) ⌈g⌉.
 Proof.
   rewrite reind_compose_tm.
   rewrite tm_transportbf.
@@ -567,9 +567,9 @@ Proof.
   reflexivity.
 Qed.
 
-Lemma reind_compose_tm' 
+Lemma reind_compose_tm'
 {Γ Γ' Γ'' : C} (f : C⟦Γ',Γ⟧) (g : C⟦Γ'',Γ'⟧) {A : Ty Γ : hSet} (a : tm A)
-: tm_transportf (Ty_composition _ _ _) (a ⌈g;;f⌉) = a ⌈f⌉ ⌈g⌉.
+: tm_transportf (Ty_composition _ _ _) (a ⌈g;;f⌉) = (a ⌈f⌉) ⌈g⌉.
 Proof.
   rewrite reind_compose_tm. rewrite tm_transportbf.
   now rewrite <- tm_transportf_compose, pathsinv0l, tm_transportf_idpath.
@@ -579,24 +579,24 @@ Lemma reind_id_tm {Γ : C}{A : Ty Γ : hSet} (a : tm A)
 : a ⌈identity _⌉
 = tm_transportb (functor_id_pshf _) a.
 Proof.
-  apply subtypePath. 
+  apply subtypePath.
   - intros x. apply setproperty.
   - apply functor_id_pshf.
 Qed.
 
 Lemma reind_id_tm' {Γ : C} {A : Ty Γ : hSet}  (a : tm A) (b : tm A)
-(e : A ⌊identity Γ⌋ = A ⌊b ;; pi A⌋) 
+(e : A ⌊identity Γ⌋ = A ⌊b ;; pi A⌋)
 : tm_transportf e (a ⌈identity _⌉)
 = tm_transportf ((Ty_identity _) @ e) a.
 Proof.
-  apply subtypePath.  
+  apply subtypePath.
   -  intros x. apply setproperty.
   -  apply functor_id_pshf.
 Qed.
 
 Section term_substitution_lemmas.
 
-Definition γ_qq {Γ} {A : Ty Γ: hSet} {Γ'} (f : C⟦Γ',Γ⟧) (a : tm (A ⌊f⌋)) : C⟦Γ',Γ¤ A⟧ := (a ;; q A f).    
+Definition γ_qq {Γ} {A : Ty Γ: hSet} {Γ'} (f : C⟦Γ',Γ⟧) (a : tm (A ⌊f⌋)) : C⟦Γ',Γ¤ A⟧ := (a ;; q A f).
 
 Lemma γ_a  {Γ} {A : Ty Γ : hSet} (a : tm A) : #Yo a = γ a.
 Proof.
@@ -605,8 +605,8 @@ Proof.
   apply invyoneda.
 Qed.
 
-Lemma Ty_γ_id {Γ : C} {A : Ty Γ : hSet} (a : tm A) 
-: A ⌊pi A⌋ ⌊a⌋ = A.
+Lemma Ty_γ_id {Γ : C} {A : Ty Γ : hSet} (a : tm A)
+: (A ⌊pi A⌋) ⌊a⌋ = A.
 Proof.
   etrans. { apply pathsinv0, Ty_composition. }
   etrans. { apply maponpaths, γ_pi. }
@@ -615,8 +615,8 @@ Qed.
 
 Lemma var_substitution {Γ} {A : Ty Γ : hSet} (a : tm A) : #Tm a (var A) = a.
 Proof.
-  assert (inter : @yy _ _ _ (#Tm a (var A)) = yy a). 
-  -  assert (eqa : Yo^-1 (γ a) = a ) by auto. 
+  assert (inter : @yy _ _ _ (#Tm a (var A)) = yy a).
+  -  assert (eqa : Yo^-1 (γ a) = a ) by auto.
      rewrite (!eqa), yy_natural, invyoneda.
      apply γ_pull.
   -  apply (maponpaths (invmap yy) ) in inter.
@@ -638,7 +638,7 @@ Proof.
     do 2 rewrite pull_γ.
     rewrite id_left,id_right.
     reflexivity.
-  - rewrite 2 functor_comp. 
+  - rewrite 2 functor_comp.
     do 2 rewrite <- assoc.
     etrans. { apply maponpaths, pathsinv0, yy_natural. }
     apply pathsinv0.
@@ -686,7 +686,7 @@ Definition DepTypesElems {Γ : C} { A : Ty Γ : hSet} {B : Ty(Γ¤A) : hSet}
 : tm (DepTypesType B a) := DepTypesElem_pr1 b a ,, DepTypesComp b a.
 
 Lemma DepTypesElems_eq {Γ : C} { A : Ty Γ : hSet} {B : Ty(Γ¤A) : hSet}
-(b : tm B) (a : tm A) 
+(b : tm B) (a : tm A)
 : DepTypesElems b a = b ⌈a⌉.
 Proof.
   use subtypePath.
@@ -710,7 +710,7 @@ Qed.
 
 Lemma DepTypesNat_bis {Γ Δ : C} {A : Ty Γ : hSet} (B : Ty (Γ¤ A) : hSet)
 (f : C ⟦Δ,Γ⟧) (a : tm A)
-: B ⌊a⌋ ⌊f⌋ = B ⌊q A f⌋ ⌊a ⌈f⌉⌋.
+: (B ⌊a⌋) ⌊f⌋ = (B ⌊q A f⌋) ⌊a ⌈f⌉⌋.
 Proof.
   exact (DepTypesNat _ _ _).
 Qed.
@@ -719,7 +719,7 @@ Lemma DepTypesEta {Γ : C} {A : Ty Γ : hSet} (B : Ty (Γ¤A) : hSet)
 : DepTypesType (B ⌊q A (pi A)⌋) (var A) = B.
 Proof.
   assert (Natu : @γ (Γ¤A) (A ⌊pi A⌋) (var A) ;; yy (B ⌊q A (pi A)⌋)
-  = @γ (Γ¤A) (#Ty (pi A) A) (var A) ;; #Yo (q A (pi A)) ;; 
+  = @γ (Γ¤A) (#Ty (pi A) A) (var A) ;; #Yo (q A (pi A)) ;;
   (@yy C Ty (Γ¤A)) B).
   { etrans. 2: { apply assoc. }
     apply maponpaths, yy_natural. }
@@ -733,11 +733,11 @@ Proof.
   etrans. 2: { exact (!(yyidentity B)). }
   refine (toforallpaths _ (identity _)).
   refine (toforallpaths _ _).
-  apply maponpaths, Natu. 
+  apply maponpaths, Natu.
 Qed.
 
 Lemma DepTypesEta_bis {Γ : C} {A : Ty Γ : hSet} (B : Ty (Γ¤A) : hSet)
-: B ⌊q A (pi A)⌋ ⌊var A⌋ = B.
+: (B ⌊q A (pi A)⌋) ⌊var A⌋ = B.
 Proof.
   exact (DepTypesEta _).
 Qed.
@@ -765,10 +765,10 @@ End Familly_Of_Types.
 
 Section Pi_structure.
 
-Definition PiTypeFormer : UU 
+Definition PiTypeFormer : UU
 := ∏ (Γ : C) (A : Ty Γ : hSet) (B : Ty (Γ¤A) : hSet), (Ty Γ : hSet).
 
-Definition PiTypeNat (π : PiTypeFormer) : UU 
+Definition PiTypeNat (π : PiTypeFormer) : UU
 := ∏ (Γ Δ : C) (f : C^op ⟦Γ,Δ⟧) (A : Ty Γ : hSet) (B : Ty(Γ¤A) : hSet),
   (π _ A B) ⌊f⌋  = π _ (A ⌊f⌋) (B ⌊q A f⌋).
 
@@ -790,7 +790,7 @@ Qed.
 Definition PiAbs (π : PiTypeFormer): UU
 := ∏ (Γ : C) (A : Ty Γ : hSet) (B : Ty (Γ¤A) : hSet) (b : tm B), tm (π _ A B) .
 
-Definition PiAbsNat (π : PiTypeFormer) (nπ : PiTypeNat π) (Λ : PiAbs π) 
+Definition PiAbsNat (π : PiTypeFormer) (nπ : PiTypeNat π) (Λ : PiAbs π)
 : UU := ∏ (Γ Δ : C) (f : C^op ⟦ Γ, Δ ⟧) (A : Ty Γ : hSet)
 (B : Ty (Γ ¤ A) : hSet) (b : tm B), (Λ Γ A B b) ⌈f⌉ =
 tm_transportf (! (! ppComp1 f (Λ Γ A B b) @ ppComp3 f nπ (Λ Γ A B b)))
@@ -808,7 +808,7 @@ Definition PiAppNat  (π : PiTypeFormer) (nπ : PiTypeNat π) (app : PiApp π) :
 reind_tm f (app _ _ _ c a) = (tm_transportf  (!(DepTypesNat_bis B f a))
 (app _ (A ⌊f⌋) (B ⌊q A f⌋) (tm_transportf (nπ _ _ f A B) (c ⌈f⌉)) (a ⌈f⌉))).
 
-Definition Pi_app_struct (π : pi_form_struct) : UU 
+Definition Pi_app_struct (π : pi_form_struct) : UU
 := ∑ app : PiApp π, PiAppNat π (pr2 π) app.
 
 Definition PiAppAbs (π : PiTypeFormer) (Λ : PiAbs π) (app : PiApp π)
@@ -820,7 +820,7 @@ Definition Pi_comp_struct (π : pi_form_struct)
 := PiAppAbs π (pr1 lam) (pr1 app).
 
 Definition PiAbsAppComp (π : PiTypeFormer) (nπ : PiTypeNat π)
-(Λ : PiAbs π) (app : PiApp π) 
+(Λ : PiAbs π) (app : PiApp π)
 : UU
 := ∏ (Γ : C) (A : Ty Γ: hSet) (B : Ty (Γ ¤ A) : hSet) (c : tm (π Γ A B)),
 c = Λ Γ A B (tm_transportf (DepTypesEta_bis B)
@@ -831,19 +831,19 @@ End Pi_structure.
 
 Section Sigma_structure.
 
-Definition SigTypeFormer : UU 
+Definition SigTypeFormer : UU
 := ∏ (Γ : C) (A : Ty Γ : hSet) (B : Ty (Γ¤A) : hSet), Ty Γ : hSet.
 
-Definition SigTypeNat (σ : SigTypeFormer) : UU 
+Definition SigTypeNat (σ : SigTypeFormer) : UU
 := ∏ (Γ Δ : C) (f : C^op ⟦Γ,Δ⟧) (A : Ty Γ : hSet) (B : Ty(Γ¤A) : hSet),
 (σ _ A B) ⌊f⌋ = σ _ (A ⌊f⌋) (B  ⌊q A f⌋).
 
-Definition SigAbs (σ : SigTypeFormer) : UU 
+Definition SigAbs (σ : SigTypeFormer) : UU
 := ∏ (Γ : C) (A : Ty Γ : hSet) (B : Ty(Γ¤A) : hSet) (a : tm A)
 (b : tm (B ⌊a⌋) ), tm (σ _ A B).
 
 Definition CwF_SigAbsNat (σ : SigTypeFormer) (nσ : SigTypeNat σ)
-(pair : SigAbs σ) 
+(pair : SigAbs σ)
 : UU := ∏ (Γ Δ : C) (f : C^op ⟦ Γ, Δ ⟧) (A : Ty Γ : hSet) (B : Ty (Γ ¤ A) : hSet)
 (a : tm A) (b : tm (B ⌊a⌋)), (pair Γ A B a b) ⌈f⌉=
 tm_transportf (! nσ Γ Δ f A B)
@@ -853,17 +853,17 @@ tm_transportf (! nσ Γ Δ f A B)
 Definition SigPr1 (σ : SigTypeFormer) : UU
 := ∏ Γ (A : Ty Γ : hSet) (B : Ty(Γ¤A) : hSet) (c: tm (σ _ A B)), tm A.
 
-Definition SigPr1Nat (σ : SigTypeFormer) (nσ : SigTypeNat σ) (p1 : SigPr1 σ) : UU 
+Definition SigPr1Nat (σ : SigTypeFormer) (nσ : SigTypeNat σ) (p1 : SigPr1 σ) : UU
 := ∏ (Γ Δ : C)  (f : C^op ⟦Γ,Δ⟧) (A : Ty Γ : hSet) (B : Ty(Γ¤A) : hSet) (c : tm (σ _ A B)),
-(p1 _ _ _ c) ⌈f⌉= 
+(p1 _ _ _ c) ⌈f⌉=
 p1 _ (A ⌊f⌋) (B  ⌊q A f⌋) (tm_transportf (nσ _ _ f _ _) (c ⌈f⌉)).
- 
+
 Definition SigPr2 (σ : SigTypeFormer) (p1 : SigPr1 σ) :UU
 := ∏ Γ (A : Ty Γ : hSet) (B : Ty(Γ¤A) : hSet)
 (c : tm (σ _ A B) ), tm (B ⌊(p1 _ _ _ c)⌋).
 
 Definition SigPr2Nat (σ : SigTypeFormer) (nσ : SigTypeNat σ) (p1 : SigPr1 σ)
-(np1 : SigPr1Nat σ nσ p1) (p2 : SigPr2 σ p1) 
+(np1 : SigPr1Nat σ nσ p1) (p2 : SigPr2 σ p1)
 : UU := ∏ (Γ Δ : C) (f : C^op ⟦ Γ, Δ ⟧) (A : Ty Γ : hSet) (B : Ty (Γ¤A) : hSet)
 (c : tm (σ Γ A B)),
 (p2 Γ A B c) ⌈f⌉ = tm_transportf (! DepTypesNat B f (p1 Γ A B c))
@@ -893,14 +893,14 @@ End Sigma_structure.
 
 Section Identity_Structure.
 
-Definition IdTypeFormer : UU 
+Definition IdTypeFormer : UU
 := ∏ (Γ : C) (A : Ty Γ : hSet) (a b : tm A), Ty Γ : hSet.
 
-Definition IdTypeNat (id : IdTypeFormer) : UU 
+Definition IdTypeNat (id : IdTypeFormer) : UU
 := ∏ (Γ Δ : C) (f : C^op ⟦Γ,Δ⟧) (A : Ty Γ : hSet) (a b : tm A),
 (id _ A a b) ⌊f⌋  = id _ (A ⌊f⌋) (a ⌈f⌉) (b ⌈f⌉).
 
-Definition IdRefl (Id : IdTypeFormer) : UU 
+Definition IdRefl (Id : IdTypeFormer) : UU
 := ∏ Γ (A : Ty Γ :hSet) (a : tm A), tm (Id _ _ a a).
 
 Definition IdReflNat (Id : IdTypeFormer) (nid : IdTypeNat Id)
@@ -939,7 +939,7 @@ Proof.
      --  etrans. {apply pathsinv0, tm_transport_compose. }
          etrans. 2: { apply maponpaths, tm_transport_compose. }
          etrans. 2: {rewrite tm_transportbf; apply  tm_transportf_compose. }
-         etrans. {eapply maponpaths. refine (maponpaths_2_reind_tm _ _). 
+         etrans. {eapply maponpaths. refine (maponpaths_2_reind_tm _ _).
          apply (!(q_eq _ _)). }
          etrans. { rewrite tm_transportbf; apply (!(tm_transportf_compose _ _ _)). }
          apply tm_transportf_irrelevant.
@@ -969,9 +969,9 @@ Proof.
      | rewrite tm_transportbf; apply var_substitution]]).
 Defined.
 
-Definition id_intro_q {Id} (nid : IdTypeNat Id) 
-{Γ Δ} (f : C^op ⟦Γ,Δ⟧) (A : Ty Γ : hSet) a b (eqab : tm (Id _ A a b)) 
-(eqab' : tm (Id _ _ (a ⌈f⌉) (b ⌈f⌉)) := (tm_transportf (nid _ _ _ _ _ _) (eqab ⌈f⌉))) 
+Definition id_intro_q {Id} (nid : IdTypeNat Id)
+{Γ Δ} (f : C^op ⟦Γ,Δ⟧) (A : Ty Γ : hSet) a b (eqab : tm (Id _ A a b))
+(eqab' : tm (Id _ _ (a ⌈f⌉) (b ⌈f⌉)) := (tm_transportf (nid _ _ _ _ _ _) (eqab ⌈f⌉)))
 : (f : C⟦Δ,Γ⟧) ;; eqab
 = eqab'
   ;; comp_ext_compare (!nid _ _ _ _ _ _)
@@ -988,7 +988,7 @@ Qed.
 
 Definition Id_map_natural {Id} (nid : IdTypeNat Id)
 {Γ Δ} (f : C^op ⟦Γ,Δ⟧) {A : Ty Γ : hSet} (a : tm A) (b : tm A) (eqab : tm (Id _ _ a b))
-(eqab' : tm (Id _ _ (a ⌈f⌉) (b ⌈f⌉)) := (tm_transportf (nid _ _ _ _ _ _) (eqab ⌈f⌉))) 
+(eqab' : tm (Id _ _ (a ⌈f⌉) (b ⌈f⌉)) := (tm_transportf (nid _ _ _ _ _ _) (eqab ⌈f⌉)))
 : Id_map nid (a ⌈f⌉) (b ⌈f⌉) eqab'
   ;; (comp_ext_compare (!  IdBasedFamNatural Id nid  f A a)
   ;; q (IdBasedFam Id A a) (q A f))
@@ -1016,7 +1016,7 @@ Proof.
   etrans. { apply assoc. }
   etrans. { apply maponpaths_2, pathsinv0, q_typeeq. }
   etrans. { apply assoc'. }
-  apply maponpaths, q_q'. 
+  apply maponpaths, q_q'.
   }
   etrans. { apply assoc. }
   etrans. { apply maponpaths_2, pathsinv0, comp_ext_compare_comp. }
@@ -1038,9 +1038,9 @@ Qed.
 
 Definition Id_map_natural_op {Id} (nid : IdTypeNat Id)
 {Γ Δ} (f : C^op ⟦Γ,Δ⟧) {A : Ty Γ : hSet} (a : tm A) (b : tm A) (eqab : tm (Id _ _ a b))
-(eqab' : tm (Id _ _ (a ⌈f⌉) (b ⌈f⌉)) := (tm_transportf (nid _ _ _ _ _ _) (eqab ⌈f⌉))) 
+(eqab' : tm (Id _ _ (a ⌈f⌉) (b ⌈f⌉)) := (tm_transportf (nid _ _ _ _ _ _) (eqab ⌈f⌉)))
 : (Id_map nid a b eqab : C^op ⟦_,_⟧ );; f =
-((comp_ext_compare (! IdBasedFamNatural Id nid f A a)  ;; q (IdBasedFam Id A a) (q A f) ) : C^op ⟦_,_⟧ );; 
+((comp_ext_compare (! IdBasedFamNatural Id nid f A a)  ;; q (IdBasedFam Id A a) (q A f) ) : C^op ⟦_,_⟧ );;
 (Id_map nid (a ⌈f⌉) (b ⌈f⌉) eqab' : C^op ⟦_,_⟧).
 Proof.
   eapply pathscomp0.
@@ -1052,19 +1052,19 @@ Qed.
 Definition IdBased_path_induction {Id} (nid : IdTypeNat Id) (refl : IdRefl Id) := ∏ Γ (A : Ty Γ : hSet) (a : tm A)
 (P : Ty (_ ¤ IdBasedFam Id A a) :  hSet)
 (d : tm  (P ⌊Id_map nid a a (refl _ _ a)⌋ ))
-(b : tm A) (eqab : tm (Id _ _ a b)), 
+(b : tm A) (eqab : tm (Id _ _ a b)),
 tm (#Ty (Id_map nid a b eqab) P).
 
-Definition d' {Id} {nid : IdTypeNat Id} {refl : IdRefl Id} (nrefl : IdReflNat Id nid refl) 
+Definition d' {Id} {nid : IdTypeNat Id} {refl : IdRefl Id} (nrefl : IdReflNat Id nid refl)
  {Γ Δ} (f : C^op ⟦Γ,Δ⟧) {A : Ty Γ : hSet} {a : tm A}
 {P : Ty (_ ¤ IdBasedFam Id A a) :  hSet}
-(P' :  Ty (_¤ (IdBasedFam Id (A ⌊f⌋) (a ⌈f⌉))) : hSet 
-:= P⌊ (comp_ext_compare (!  IdBasedFamNatural Id nid  f A a) ;; q (IdBasedFam Id A a) (q A f))⌋) 
+(P' :  Ty (_¤ (IdBasedFam Id (A ⌊f⌋) (a ⌈f⌉))) : hSet
+:= P⌊ (comp_ext_compare (!  IdBasedFamNatural Id nid  f A a) ;; q (IdBasedFam Id A a) (q A f))⌋)
 (d : tm  (P ⌊Id_map nid a a (refl _ _ a)⌋ ))
-{b : tm A} (eqab : tm (Id _ _ a b)) : 
+{b : tm A} (eqab : tm (Id _ _ a b)) :
 tm (P' ⌊Id_map nid (a ⌈f⌉) (a ⌈f⌉) (refl _ _ (a ⌈f⌉))⌋).
-Proof. 
-  refine ((tm_transportb _) (d ⌈f⌉)).    
+Proof.
+  refine ((tm_transportb _) (d ⌈f⌉)).
   unfold P'.
   apply (pathscomp0 (!Ty_composition _ _ _)).
   apply pathsinv0.
@@ -1082,8 +1082,8 @@ Defined.
 
 Lemma d_type_natural {Id} (nid : IdTypeNat Id) (refl : IdRefl Id) {Γ Δ : C} (f : C^op ⟦Γ,Δ⟧) {A : Ty Γ : hSet} {a : tm A}
 (P : Ty (_ ¤ IdBasedFam Id A a) :  hSet) {b : tm A} (eqab : tm (Id _ _ a b)):
- P ⌊Id_map nid a b eqab⌋ ⌊f⌋  =
-   P ⌊comp_ext_compare (! IdBasedFamNatural Id nid f A a) ;; q (IdBasedFam Id A a) (q A f)⌋ ⌊Id_map nid (reind_tm f a) (reind_tm f b)
+ (P ⌊Id_map nid a b eqab⌋) ⌊f⌋  =
+   (P ⌊comp_ext_compare (! IdBasedFamNatural Id nid f A a) ;; q (IdBasedFam Id A a) (q A f)⌋) ⌊Id_map nid (reind_tm f a) (reind_tm f b)
    (tm_transportf (nid Γ Δ f A a b) (reind_tm f eqab))⌋.
 Proof.
   do 2 rewrite <- Ty_composition.
@@ -1091,12 +1091,12 @@ Proof.
   apply Id_map_natural_op.
 Qed.
 
-Definition IdBased_path_induction_natural {Id} (nid : IdTypeNat Id) (refl : IdRefl Id) (nrefl : IdReflNat Id nid refl) 
+Definition IdBased_path_induction_natural {Id} (nid : IdTypeNat Id) (refl : IdRefl Id) (nrefl : IdReflNat Id nid refl)
 : UU :=
-∏ (J : IdBased_path_induction nid refl) (Γ Δ : C) (f : C^op ⟦Γ,Δ⟧) (A : Ty Γ : hSet) (a : tm A) 
+∏ (J : IdBased_path_induction nid refl) (Γ Δ : C) (f : C^op ⟦Γ,Δ⟧) (A : Ty Γ : hSet) (a : tm A)
 (P : Ty (_ ¤ IdBasedFam Id A a) :  hSet)
 (d : tm  (P ⌊Id_map nid a a (refl _ _ a)⌋ ))
-(b : tm A) (eqab : tm (Id _ _ a b)), (tm_transportf (d_type_natural nid refl f P eqab) ((J Γ A a P d b eqab) ⌈f⌉)) = 
+(b : tm A) (eqab : tm (Id _ _ a b)), (tm_transportf (d_type_natural nid refl f P eqab) ((J Γ A a P d b eqab) ⌈f⌉)) =
 J Δ (A⌊f⌋) (a ⌈f⌉) (P⌊_⌋) (d' nrefl f d eqab) (b ⌈f⌉) (tm_transportf (nid _ _ _ _ _ _) (eqab ⌈f⌉)).
 
 End Identity_Structure.
