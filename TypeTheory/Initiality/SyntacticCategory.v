@@ -851,6 +851,8 @@ Section Split_Typecat.
 
   Arguments reind_pb_raw {_ _ _} _ _ _/.
 
+  Infix "⊛" := hinhfun' (at level 10, left associativity). (* \circledast in agda-input-mode *)
+
   Local Definition reind_pb_derivable
       {ΓΓ : context_mod_eq} (AA : type_mod_eq ΓΓ)
       {ΓΓ' : context_mod_eq} (f : map ΓΓ' ΓΓ)

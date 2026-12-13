@@ -179,7 +179,7 @@ Definition is_split_typecat {CC : category} (C : typecat_structure CC)
          ∏ Γ (A : C Γ), q_typecat A (identity Γ)
                         = idtoiso (maponpaths (fun b => Γ◂b) (reind_id Γ A)))
      × (∑ (reind_comp : ∏ Γ (A : C Γ) Γ' (f : Γ' --> Γ) Γ'' (g : Γ'' --> Γ'),
-                         A {{g;;f}} = A{{f}}{{g}}),
+                         A {{g;;f}} = (A{{f}}){{g}}),
           ∏ Γ (A : C Γ) Γ' (f : Γ' --> Γ) Γ'' (g : Γ'' --> Γ'),
             q_typecat A (g ;; f)
             =  idtoiso (maponpaths (fun b => Γ''◂b) (reind_comp _ A _ f _ g))
@@ -230,7 +230,7 @@ Definition reind_id_typecat {Γ} (A : C Γ) : A {{identity Γ}} = A
 
 Definition reind_comp_typecat
     {Γ} (A : C Γ) {Γ'} (f : Γ' --> Γ) {Γ''} (g : Γ'' --> Γ')
-  : A {{g;;f}} = A{{f}}{{g}}
+  : A {{g;;f}} = (A{{f}}){{g}}
 := pr1 (pr2 (pr2 (pr2 C))) _ _ _ _ _ _.
 
 Definition q_id_typecat {Γ} (A : C Γ)

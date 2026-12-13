@@ -39,7 +39,7 @@ Local Notation "Γ.: A" :=  (ext A) (at level 24).
 Local Definition pi {Γ :C} (A : Ty Γ : hSet) : C⟦Γ.:A,Γ⟧ := pr21 (pr22 CwF _ A).
 
 (* just a simple to use pp as a nat_trans *)
-Local Definition Nat_trans_morp {C : category} (Γ : C) (p : mor_total(preShv C)) 
+Local Definition Nat_trans_morp {C : category} (Γ : C) (p : mor_total(preShv C))
 := pr12 p Γ.
 Notation "p __: Γ" := (Nat_trans_morp Γ p)  (at level 24).
 Local Definition pp_ (Γ : C)  : (Tm Γ : hSet) → (Ty Γ : hSet) := pp __: Γ.
@@ -47,17 +47,17 @@ Local Definition pp_ (Γ : C)  : (Tm Γ : hSet) → (Ty Γ : hSet) := pp __: Γ.
 
 Definition CwF_tm {Γ : C} (A : Ty Γ : hSet) : UU
 := ∑ a : Tm Γ : hSet, pp_ _ a = A.
-Definition CwF_pr1_tm {Γ : C} {A : Ty Γ : hSet} (a : CwF_tm A) : Tm Γ : hSet 
+Definition CwF_pr1_tm {Γ : C} {A : Ty Γ : hSet} (a : CwF_tm A) : Tm Γ : hSet
 := pr1 a.
 Coercion CwF_pr1_tm : CwF_tm >-> pr1hSet.
 
 Definition reind_cwf {Γ : C} (A : Ty Γ : hSet) {Γ'} (f : C⟦Γ',Γ⟧) : Ty Γ' : hSet
 := #Ty f A.
 Notation "A ⟪ f ⟫" := (reind_cwf A f) (at level 30).
-Local Definition te {Γ : C} (A : Ty Γ : hSet) : CwF_tm (#Ty (pi A) A) 
+Local Definition te {Γ : C} (A : Ty Γ : hSet) : CwF_tm (#Ty (pi A) A)
 := pr12(pr22 CwF _ A).
 
-Definition CwF_tm_transportf {Γ} {A A' : Ty Γ : hSet} (e : A = A') 
+Definition CwF_tm_transportf {Γ} {A A' : Ty Γ : hSet} (e : A = A')
 : CwF_tm A ≃ CwF_tm A'.
 Proof.
   use weqbandf.
@@ -65,15 +65,15 @@ Proof.
   simpl. induction e. intro x. exact (idweq _).
 Defined.
 
-Lemma ppComp1 {Γ Δ : C} {A : Ty Γ : hSet} (f : C^op ⟦Γ,Δ⟧) (a : CwF_tm A) 
-: pp_ _ (# Tm f a ) = # Ty f A. 
+Lemma ppComp1 {Γ Δ : C} {A : Ty Γ : hSet} (f : C^op ⟦Γ,Δ⟧) (a : CwF_tm A)
+: pp_ _ (# Tm f a ) = # Ty f A.
 Proof.
   apply pathsinv0, (pathscomp0(!(maponpaths (# Ty f) (pr2 a)))),
   pathsinv0, (toforallpaths (pr22 pp _ _ f) a) .
-Qed. 
+Qed.
 
-Definition CwF_Pullback {Γ} (A : Ty Γ : hSet) 
-: isPullback _ := pr22 pr22  CwF Γ A.
+Definition CwF_Pullback {Γ} (A : Ty Γ : hSet)
+: isPullback _ := pr22 (pr22  CwF Γ A).
 
 Definition CwF_reind_tm {Γ Δ} (f : C^op ⟦Γ,Δ⟧) {A : Ty Γ : hSet} (x : CwF_tm A)
 : CwF_tm (A⟪f⟫) := (#Tm f x,,ppComp1 f x).
@@ -82,7 +82,7 @@ Lemma CwF_isaset_tm {Γ : C} (A : Ty Γ : hSet) : isaset (CwF_tm A).
 Proof.
   apply isaset_total2.
   -  apply (setproperty (Tm Γ : hSet)).
-  -  intro a; apply isasetaprop, (setproperty (Ty Γ : hSet)). 
+  -  intro a; apply isasetaprop, (setproperty (Ty Γ : hSet)).
 Qed.
 
 Lemma Subproof_γ {Γ : C} {A : Ty Γ : hSet} (a : CwF_tm A)
@@ -107,10 +107,10 @@ Definition CwF_unit_TypeFormer : UU := ∏ Γ : C, Ty Γ : hSet.
 
 Definition CwF_unit_Elem (U : CwF_unit_TypeFormer) : UU := ∏ Γ : C, CwF_tm (U Γ).
 
-Definition CwF_unit_unity (U : CwF_unit_TypeFormer) (E : CwF_unit_Elem U) : UU 
+Definition CwF_unit_unity (U : CwF_unit_TypeFormer) (E : CwF_unit_Elem U) : UU
 := ∏ (Γ : C) (b : CwF_tm (U Γ)) , (E Γ) = b.
 
-Lemma CwF_isaprop_unity (U : CwF_unit_TypeFormer) (E : CwF_unit_Elem U) 
+Lemma CwF_isaprop_unity (U : CwF_unit_TypeFormer) (E : CwF_unit_Elem U)
 : isaprop (CwF_unit_unity U E).
 Proof.
   unfold CwF_unit_unity.
@@ -118,7 +118,7 @@ Proof.
   apply CwF_isaset_tm.
 Qed.
 
-Definition CwF_unit_structure : UU 
+Definition CwF_unit_structure : UU
 := ∑ (U : CwF_unit_TypeFormer) (E : CwF_unit_Elem U), CwF_unit_unity U E.
 
 End Unit.
@@ -130,7 +130,7 @@ Definition CwF_basetype_struct : UU
 
 Definition CwF_basetype_struct_pr1 : CwF_basetype_struct -> ∏ Γ, Ty Γ : hSet := pr1.
 Coercion CwF_basetype_struct_pr1 : CwF_basetype_struct >-> Funclass.
-  
+
 Definition CwF_basetype_natural {U : CwF_basetype_struct} {Γ Γ'} (f : C⟦Γ',Γ⟧)
 :  U Γ ⟪f⟫ = U Γ' := pr2 U _ _ f.
 
@@ -168,7 +168,7 @@ Definition unit_TypeFormer : UU := ∏ Γ : C, C Γ.
 
 Definition unit_Elem (U : unit_TypeFormer) : UU := ∏  Γ : C, tm (U Γ).
 
-Definition unit_unity (U : unit_TypeFormer) (E : unit_Elem U)  : UU 
+Definition unit_unity (U : unit_TypeFormer) (E : unit_Elem U)  : UU
 := ∏ (Γ : C) (b : tm (U Γ)), (E Γ) = b.
 
 Lemma isaprop_unity (U : unit_TypeFormer) (E : unit_Elem U) : isaprop (unit_unity U E).
@@ -178,7 +178,7 @@ Proof.
   apply isaset_tm.
 Qed.
 
-Definition unit_structure : UU 
+Definition unit_structure : UU
 := ∑ (U : unit_TypeFormer) (E : unit_Elem U), unit_unity U E.
 End Unit.
 End SplitTypeCat.
@@ -188,7 +188,7 @@ Context (C : category) (Split : split_typecat_structure C).
 
 Local Definition Sc : split_typecat := (C,,pr1 Split),,pr2 Split.
 Local Definition Sc' : split_typecat' := C,,weq_standalone_to_regrouped C Split.
-Local Definition X : obj_ext_structure C 
+Local Definition X : obj_ext_structure C
 := obj_ext_structure_of_split_typecat'_structure Sc'.
 Local Definition CWF : cwf := C,,weq_sty_cwf _ Split.
 
@@ -221,7 +221,7 @@ Proof.
   exact (s,,ids).
 Defined.
 
-Definition tm_equiv_inter_12 {Γ : C} {A : Sc Γ} (a : tm A) 
+Definition tm_equiv_inter_12 {Γ : C} {A : Sc Γ} (a : tm A)
 : tm_equiv_inter_2 _ (tm_equiv_inter_1  _  a) = a.
 Proof.
   reflexivity.
@@ -236,7 +236,7 @@ Proof.
 Qed.
 
 Definition tm_equiv_inter {Γ : C} (A : Sc Γ) : tm A ≃ tm_inter A
-:= tm_equiv_inter_1 _,, gradth (tm_equiv_inter_1 _) (tm_equiv_inter_2 _) 
+:= tm_equiv_inter_1 _,, gradth (tm_equiv_inter_1 _) (tm_equiv_inter_2 _)
    tm_equiv_inter_12 tm_equiv_inter_21.
 
 (* The next two definition are useless for the code itself but useful to understand what append*)
@@ -264,7 +264,7 @@ Defined.
 
 Lemma pb_of_section_eq {a b c d : C} {f : C ⟦b, a⟧} {g : C ⟦c, a⟧} {h : C⟦d, b⟧} {k : C⟦d,c⟧}
 (H H' : h · f = k · g) (isPb  : isPullback H) (isPb' : isPullback H')
-{s s' : C⟦a,c⟧} (eqS : s = s') (K : s · g = identity _) (K': s' · g = identity _) 
+{s s' : C⟦a,c⟧} (eqS : s = s') (K : s · g = identity _) (K': s' · g = identity _)
 : pb_of_section H isPb s K = pb_of_section H' isPb' s' K'.
 Proof.
   induction eqS.
@@ -290,25 +290,25 @@ Proof.
      set (isPb := (reind_pb_typecat A f) : isPullback
      ((! dpr_q_typecat A f) : (π (#p (TY Sc') f (pr11 (tm_equiv_inter A a))) ;; f)%mor =
      (qq Sc' f (pr11 (tm_equiv_inter A a)) ;; π (pr11 (tm_equiv_inter A a)))%mor));
-     set (H := (! dpr_q_typecat A f) 
+     set (H := (! dpr_q_typecat A f)
      : (π (#p (TY Sc') f (pr11 (tm_equiv_inter A a))) ;; f)%mor =
      (qq Sc' f (pr11 (tm_equiv_inter A a)) ;; π (pr11 (tm_equiv_inter A a)))%mor);
      exact (pb_of_section_eq H _ isPb _ eq1 _ (pr221 (tm_equiv_inter A a))).
   -  exact (pr12 Split _ _ _).
-Qed. 
+Qed.
 
-Lemma reind_tm_equiv {Γ Δ : Sc} {A : Sc Δ} (f : Sc ⟦Γ,Δ⟧) (a : tm A) 
+Lemma reind_tm_equiv {Γ Δ : Sc} {A : Sc Δ} (f : Sc ⟦Γ,Δ⟧) (a : tm A)
 : CwF_reind_tm CWF f (tm_equiv _ a)  = tm_equiv _ (reind_tm f a).
-Proof. 
+Proof.
   rewrite (!(reind_tm_equiv_inter f _)).
   refine (subtypePairEquality' _ _ ).
   -  reflexivity.
   -  apply (setproperty (Ty CWF Γ)).
 Qed.
 
-Lemma equiv_reind_tm {Γ Δ : Sc} {A : Sc Δ} (f : Sc ⟦Γ,Δ⟧) (a : CwF_tm CWF A) 
+Lemma equiv_reind_tm {Γ Δ : Sc} {A : Sc Δ} (f : Sc ⟦Γ,Δ⟧) (a : CwF_tm CWF A)
 : invweq (tm_equiv _) (CwF_reind_tm CWF f a)  = reind_tm f (invweq (tm_equiv _) a).
-Proof. 
+Proof.
   set (a' := (invweq (tm_equiv _) a) : tm A).
   assert (eqa : a = tm_equiv _ a') by (cbn; exact (!(tm_equiv_inter_21 _))).
   rewrite eqa.
@@ -316,7 +316,7 @@ Proof.
   exact (homotinvweqweq0 (tm_equiv (A ⦃f⦄)) _).
 Qed.
 
-Lemma transportf_tm_equiv {Γ : Sc} {A A' : Sc Γ} (eq : A = A') (a' : tm A) 
+Lemma transportf_tm_equiv {Γ : Sc} {A A' : Sc Γ} (eq : A = A') (a' : tm A)
 : CwF_tm_transportf CWF eq (tm_equiv _ a')  =  tm_equiv _ (tm_transportf eq a').
 Proof.
   refine (subtypePairEquality' _ _ ).
@@ -324,7 +324,7 @@ Proof.
   -  apply (setproperty (Ty CWF Γ)).
 Qed.
 
-Lemma equiv_transportf_tm {Γ : Sc} {A A' : Sc Γ} (eq : A = A') (a : CwF_tm CWF A) 
+Lemma equiv_transportf_tm {Γ : Sc} {A A' : Sc Γ} (eq : A = A') (a : CwF_tm CWF A)
 : invweq (tm_equiv _) (CwF_tm_transportf CWF eq a)  =  tm_transportf eq (invweq (tm_equiv _) a).
 Proof.
   set (a' := (invweq (tm_equiv _) a) : tm A).
@@ -405,7 +405,7 @@ Proof.
   -  exact (pr1 Universe).
   -  use tpair.
      --  intros Γ a. exact (pr12 Universe  _ (invweq (tm_equiv _) a)).
-     -- intros Γ Δ f a.  
+     -- intros Γ Δ f a.
         apply (pathscomp0 (pr22 Universe _ _ _ _)).
         apply maponpaths.
         apply pathsinv0.
@@ -429,7 +429,7 @@ Proof.
         exact (!(reind_tm_equiv _ _)).
 Defined.
 
-Lemma universe_equiv_inv1 
+Lemma universe_equiv_inv1
 : ∏ x : universe_struct Sc, universe_equiv_2(universe_equiv_1 x) = x.
 Proof.
   intro Universe.
@@ -448,7 +448,7 @@ Proof.
   -  do 4 (apply impred_isaprop; intro); exact (pr12 Split _ _ _).
 Qed.
 
-Lemma universe_equiv_inv2 
+Lemma universe_equiv_inv2
 : ∏ x : CwF_universe_struct CWF, universe_equiv_1(universe_equiv_2 x) = x.
 Proof.
   intro Universe.
@@ -467,8 +467,8 @@ Proof.
   -  do 4 (apply impred_isaprop; intro); exact (setproperty (Ty CWF _) _ _).
 Qed.
 
-Definition universe_equiv : universe_struct Sc ≃ CwF_universe_struct CWF 
-:= universe_equiv_1,,gradth universe_equiv_1 universe_equiv_2 
+Definition universe_equiv : universe_struct Sc ≃ CwF_universe_struct CWF
+:= universe_equiv_1,,gradth universe_equiv_1 universe_equiv_2
    universe_equiv_inv1 universe_equiv_inv2.
 
 End Universe_Equiv.
